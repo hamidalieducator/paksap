@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+*.backup
+*.backup-*
+*.working-checkpoint*
+paksap-full-inspection.txt
+*-inspect.ts

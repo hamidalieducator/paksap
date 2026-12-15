@@ -1,0 +1,599 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public cryptographic identity key bundle and non-PII presence/privacy profile for a Paksap user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "paksapCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "about": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "photoUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "identityKeyPub": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 512
+        },
+        "ecdhKeyPub": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 512
+        },
+        "keyFingerprint": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "privacyLastSeen": {
+          "type": "string",
+          "enum": ["everyone", "contacts", "nobody"]
+        },
+        "privacyPhoto": {
+          "type": "string",
+          "enum": ["everyone", "contacts", "nobody"]
+        },
+        "privacyAbout": {
+          "type": "string",
+          "enum": ["everyone", "contacts", "nobody"]
+        },
+        "privacyCalls": {
+          "type": "string",
+          "enum": ["everyone", "contacts", "silence_unknown"]
+        },
+        "readReceipts": {
+          "type": "boolean"
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "paksapCode",
+        "about",
+        "photoUrl",
+        "identityKeyPub",
+        "ecdhKeyPub",
+        "keyFingerprint",
+        "privacyLastSeen",
+        "privacyPhoto",
+        "privacyAbout",
+        "privacyCalls",
+        "readReceipts",
+        "lastSeenAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DirectoryEntry": {
+      "title": "DirectoryEntry",
+      "description": "Exact-match Paksap code lookup entry mapping a Paksap code to a user's UID and public identity keys.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "keyFingerprint": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["code", "uid", "displayName", "keyFingerprint", "createdAt", "updatedAt"]
+    },
+    "UserPrivateSettings": {
+      "title": "UserPrivateSettings",
+      "description": "Owner-only PII and private security settings (email, security notifications, disappearing timer, screen lock PIN hash).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "securityNotifications": {
+          "type": "boolean"
+        },
+        "defaultDisappearingSeconds": {
+          "type": "integer"
+        },
+        "appLockEnabled": {
+          "type": "boolean"
+        },
+        "appLockPinHash": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "twoStepEnabled": {
+          "type": "boolean"
+        },
+        "twoStepPinHash": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "email",
+        "securityNotifications",
+        "defaultDisappearingSeconds",
+        "appLockEnabled",
+        "appLockPinHash",
+        "twoStepEnabled",
+        "twoStepPinHash",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactEntry": {
+      "title": "ContactEntry",
+      "description": "A verified or saved contact belonging to a user, including their last-verified safety fingerprint.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "contactUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "alias": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "paksapCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "verifiedFingerprint": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "isVerified": {
+          "type": "boolean"
+        },
+        "isMuted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "contactUid",
+        "alias",
+        "paksapCode",
+        "verifiedFingerprint",
+        "isVerified",
+        "isMuted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BlockedEntry": {
+      "title": "BlockedEntry",
+      "description": "Blocked peer record preventing all messages, calls, presence, and profile updates from the blocked UID.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "blockedUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "reported": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "blockedUid", "displayName", "reason", "reported", "createdAt"]
+    },
+    "CallRecord": {
+      "title": "CallRecord",
+      "description": "Encrypted call log record for voice and video calls.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "peerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "peerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["audio", "video"]
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["outgoing", "incoming"]
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["connected", "missed", "declined", "blocked", "silenced"]
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "sasCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "peerUid",
+        "peerName",
+        "mediaType",
+        "direction",
+        "outcome",
+        "durationSeconds",
+        "sasCode",
+        "createdAt"
+      ]
+    },
+    "EncryptedConversation": {
+      "title": "EncryptedConversation",
+      "description": "Two-party E2EE conversation thread metadata.",
+      "type": "object",
+      "properties": {
+        "convId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantA": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantB": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "disappearingSeconds": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["convId", "participantA", "participantB", "disappearingSeconds", "createdAt", "updatedAt"]
+    },
+    "EncryptedMessageEnvelope": {
+      "title": "EncryptedMessageEnvelope",
+      "description": "Zero-knowledge AES-256-GCM encrypted and ECDSA-signed message envelope.",
+      "type": "object",
+      "properties": {
+        "senderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ciphertext": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16384
+        },
+        "iv": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64
+        },
+        "ephemeralPub": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 512
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 512
+        },
+        "ratchetCounter": {
+          "type": "integer"
+        },
+        "msgType": {
+          "type": "string",
+          "enum": ["text", "voice_note", "call_event", "key_notice"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["sent", "delivered", "read"]
+        },
+        "expiresAtMs": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "senderUid",
+        "recipientUid",
+        "ciphertext",
+        "iv",
+        "ephemeralPub",
+        "signature",
+        "ratchetCounter",
+        "msgType",
+        "status",
+        "expiresAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LinkedDevice": {
+      "title": "LinkedDevice",
+      "description": "Independent cryptographic device record for primary phones and QR-linked PCs.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "deviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "deviceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "deviceType": {
+          "type": "string",
+          "enum": ["mobile", "desktop", "tablet", "web"]
+        },
+        "browser": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "approxLocation": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "deviceEcdhPub": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 512
+        },
+        "deviceSignPub": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 512
+        },
+        "deviceFingerprint": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "revoked", "expired"]
+        },
+        "isPrimary": {
+          "type": "boolean"
+        },
+        "linkedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastActiveAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "deviceId",
+        "deviceName",
+        "deviceType",
+        "browser",
+        "approxLocation",
+        "deviceEcdhPub",
+        "deviceSignPub",
+        "deviceFingerprint",
+        "status",
+        "isPrimary",
+        "linkedAt",
+        "lastActiveAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public E2EE key bundle and non-PII user profile."
+    },
+    "/directory/{codeId}": {
+      "schema": { "$ref": "#/entities/DirectoryEntry" },
+      "description": "Exact-match Paksap code directory entry."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateSettings" },
+      "description": "Owner-only PII and privacy/security lock configuration."
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/ContactEntry" },
+      "description": "User's contact list and verified safety fingerprints."
+    },
+    "/users/{userId}/blocked/{blockedId}": {
+      "schema": { "$ref": "#/entities/BlockedEntry" },
+      "description": "User's WhatsApp-style block list."
+    },
+    "/users/{userId}/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallRecord" },
+      "description": "User's encrypted voice and video call history."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/LinkedDevice" },
+      "description": "User's registered mobile and QR-linked PC cryptographic device records."
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/EncryptedConversation" },
+      "description": "Two-party encrypted conversation metadata."
+    },
+    "/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/EncryptedMessageEnvelope" },
+      "description": "Zero-knowledge encrypted message envelopes."
+    }
+  }
+}

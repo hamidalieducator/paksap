@@ -1,0 +1,6 @@
+{
+  "name": "Paksap",
+  "description": "End-to-end encrypted video calling, voice calling, and messaging with WhatsApp-grade privacy and blocking controls.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
